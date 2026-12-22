@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.5 (2026-12-22)
+
+- The listing in the official MCP registry moves to `io.github.agentguard-run/agentguard`, the GitHub organization that holds the public source. The npm package name stays `@agentguard-run/mcp`.
+- Repository links point to `agentguard-run/agentguard-mcp`. The old address forwards there.
+- No tool, schema or behavior changes.
+
 ## 0.3.4 (2026-12-21)
 
 - Move Spend to `^0.22.2`, which knows the prices of the current Claude, GPT and Gemini models. The 0.19 line this package used before refused a call when it had no price for the model.

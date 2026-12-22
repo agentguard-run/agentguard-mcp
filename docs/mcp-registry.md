@@ -1,8 +1,9 @@
 # AgentGuard in the official MCP Registry
 
-The registry name is `io.github.MerchantGuard/agentguard`. The package is
+The registry name is `io.github.agentguard-run/agentguard` from version 0.3.5.
+Version 0.3.1 was listed as `io.github.MerchantGuard/agentguard`. The package is
 `@agentguard-run/mcp`, launched locally with `npx` over stdio. The public source
-mirror is <https://github.com/MerchantGuard/agentguard-mcp>.
+mirror is <https://github.com/agentguard-run/agentguard-mcp>.
 
 Local spend caps, kill-switch blocking and Ed25519-signed receipts for AI agent tool calls. Runs on the developer's machine. Zero data plane: prompts and tool calls never pass through this server.
 
@@ -39,23 +40,25 @@ before each release. Registry metadata currently uses the
    server.json`; this uses the registry's validation endpoint.
 5. Verify `npm whoami` is `john-mg`. Publish `npm publish --access public`.
    The prepublish hook runs the package tests and scan. Confirm the new version
-   and `mcpName` with `npm view @agentguard-run/mcp@0.3.1 version mcpName` (use
+   and `mcpName` with `npm view @agentguard-run/mcp@0.3.5 version mcpName` (use
    the new release version next time).
-6. Run `mcp-publisher login github`. MerchantGuard organization publishing
-   requires an organization owner. A token login must let the registry read
-   organization membership; keep credentials out of files, logs and commits.
-7. Run `mcp-publisher publish server.json`. npm must be available first because
-   the registry verifies the published package's `mcpName`.
+6. Start the job "Publish to MCP Registry" by hand in
+   `agentguard-run/agentguard-mcp` (Actions tab, main branch). It downloads a
+   pinned `mcp-publisher`, checks its signature and publishes `server.json`. It
+   holds no stored token: GitHub proves which organization the repository
+   belongs to, and that is what allows the name `io.github.agentguard-run/*`.
+7. npm must have the new version first, because the registry checks the
+   published package's `mcpName`.
 8. Verify the official search response and active version:
 
    ```sh
-   curl -fsS 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.MerchantGuard%2Fagentguard'
+   curl -fsS 'https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.agentguard-run%2Fagentguard'
    ```
 
    Check the exact name and release version, and
    `_meta["io.modelcontextprotocol.registry/official"].status == "active"`.
    The version endpoint is
-   `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.MerchantGuard%2Fagentguard/versions/0.3.1`.
+   `https://registry.modelcontextprotocol.io/v0.1/servers/io.github.agentguard-run%2Fagentguard/versions/0.3.5`.
 
 Do not treat a local build, successful npm upload or registry publish response
 alone as proof that the searchable listing is active. Confirm the GET response.
@@ -87,6 +90,6 @@ other trademark and service-mark indicators are rejected. No additional private
 mark names are guessed. Patent applications, filing documents and private
 invention material are excluded.
 
-The namespace is authenticated through an owner of the MerchantGuard GitHub
-organization. This confirms publisher control of the namespace; the registry
-does not independently adjudicate trademark ownership.
+The registry accepts the name because the job runs inside the `agentguard-run`
+GitHub organization. This confirms publisher control of the namespace; the
+registry does not independently adjudicate trademark ownership.

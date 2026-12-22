@@ -1,7 +1,5 @@
 # @agentguard-run/mcp
 
-[![smithery badge](https://smithery.ai/badge/agentguard-run/agentguard)](https://smithery.ai/servers/agentguard-run/agentguard)
-
 AgentGuard® as an MCP server: local spend caps and Ed25519-signed provenance receipts for AI agent actions, usable from any Model Context Protocol host (Claude Desktop, Claude Code, Cursor, Cline, or your own agent runtime).
 
 **Zero data plane.** Tools accept metadata only: model names, token counts, endpoint URLs. Prompts and completions never pass through this server, and their content stays on your machine. Receipts are content-free.
@@ -65,10 +63,10 @@ from this package or its public mirror. The lockfile uses the published spend
 Release checklist: keep `package.json`, the server version in `src/index.ts`, and
 both versions in `server.json` aligned; run the tests and release scan; publish
 npm first, publish with `mcp-publisher`, then verify the registry's active entry.
-See [the registry release guide](https://github.com/MerchantGuard/agentguard-mcp/blob/main/docs/mcp-registry.md) for exact commands and the
+See [the registry release guide](https://github.com/agentguard-run/agentguard-mcp/blob/main/docs/mcp-registry.md) for exact commands and the
 public mirror allowlist.
 
-The official registry name is `io.github.MerchantGuard/agentguard`. Its package
+The official registry name is `io.github.agentguard-run/agentguard`. Its package
 entry runs `@agentguard-run/mcp` locally through `npx` and stdio.
 
 AgentGuard® is a registered trademark of Dunecrest Ventures Inc. US patent filings pending. This package is governance software, not legal or compliance advice.

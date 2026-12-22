@@ -11,7 +11,7 @@ const lock = JSON.parse(read('package-lock.json'));
 
 test('registry identity, runtime and versions match the npm package', () => {
   assert.equal(server.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
-  assert.equal(server.name, 'io.github.MerchantGuard/agentguard');
+  assert.equal(server.name, 'io.github.agentguard-run/agentguard');
   assert.equal(server.name, pkg.mcpName);
   assert.equal(server.title, 'AgentGuard');
   assert.equal(server.version, pkg.version);
@@ -26,7 +26,7 @@ test('registry identity, runtime and versions match the npm package', () => {
   assert.equal(entry.runtimeHint, 'npx');
   assert.deepEqual(entry.transport, { type: 'stdio' });
   assert.equal(server.websiteUrl, 'https://agentguard.run');
-  assert.equal(server.repository.url, 'https://github.com/MerchantGuard/agentguard-mcp');
+  assert.equal(server.repository.url, 'https://github.com/agentguard-run/agentguard-mcp');
   assert.equal(pkg.repository.url, `git+${server.repository.url}.git`);
   assert.ok(pkg.files.includes('server.json'));
 });

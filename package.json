@@ -1,6 +1,6 @@
 {
   "name": "@agentguard-run/mcp",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "AgentGuard MCP server: local spend caps, kill-switch style blocking, and Ed25519-signed provenance receipts for AI agent actions. Zero data plane: prompts never pass through this server.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
@@ -47,9 +47,9 @@
   "homepage": "https://agentguard.run",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MerchantGuard/agentguard-mcp.git"
+    "url": "git+https://github.com/agentguard-run/agentguard-mcp.git"
   },
-  "mcpName": "io.github.MerchantGuard/agentguard",
+  "mcpName": "io.github.agentguard-run/agentguard",
   "engines": {
     "node": ">=20.19.0"
   }
