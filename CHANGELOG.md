@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.4 (2026-12-21)
+
+- Move Spend to `^0.22.2`, which knows the prices of the current Claude, GPT and Gemini models. The 0.19 line this package used before refused a call when it had no price for the model.
+- No tool, schema or behavior changes in this package.
+
+## 0.3.3 (2026-12-01)
+
+- Require the fixed hono (`^4.13.23`) and `@hono/node-server` (`^2.1.11`) directly, so an existing install cannot keep an affected version that the MCP SDK's wider ranges still allow.
+- No tool, schema or behavior changes.
+
+## 0.3.2 (2026-12-01)
+
+- Move to zod 4 (`^4.6.7`). This fixes a high-severity zod advisory: validating oversized constrained collections could exhaust memory.
+- Update the MCP SDK to `^1.32.2`.
+- No tool, schema or behavior changes: the six tool input schemas match 0.3.1 exactly, and the tests and smoke run pass.
+
 ## 0.3.1 (2026-09-21)
 
 - Add official MCP registry metadata and npm ownership verification.

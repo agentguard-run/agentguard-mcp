@@ -60,7 +60,7 @@ Any receipt can be checked off-platform at https://agentguard.run/verify or with
 
 Requires Node.js 20.19 or later. Run `npm ci`, `npm test`, and `npm run scan:release`
 from this package or its public mirror. The lockfile uses the published spend
-0.19.0 package; no private sibling checkout is required.
+0.22.2 package; no private sibling checkout is required.
 
 Release checklist: keep `package.json`, the server version in `src/index.ts`, and
 both versions in `server.json` aligned; run the tests and release scan; publish

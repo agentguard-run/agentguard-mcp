@@ -50,7 +50,7 @@ const PER_CALL_CAP = intEnv('AGENTGUARD_MCP_PER_CALL_CAP_CENTS', 100);
 // override is recorded and surfaced in spend_status, and an operator can refuse overrides outright.
 const COST_OVERRIDE_DISABLED = process.env.AGENTGUARD_MCP_DISABLE_COST_OVERRIDE === '1';
 // Keep in step with package.json.
-const MCP_SERVER_VERSION = '0.3.1';
+const MCP_SERVER_VERSION = '0.3.4';
 const MAX_MODEL_CHARS = 160;
 const MAX_ENDPOINT_CHARS = 2048;
 const MAX_RECEIPT_JSON_CHARS = 262144;
